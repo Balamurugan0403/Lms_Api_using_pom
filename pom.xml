@@ -6,10 +6,13 @@
 	<artifactId>PracticeOnrender</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 
-	<dependencies>
+	<properties>
+		<allure.version>2.29.0</allure.version>
+		<aspectj.version>1.9.25.1</aspectj.version>
+	</properties>
 
-		<!-- Source:
-		https://mvnrepository.com/artifact/tools.jackson.core/jackson-databind -->
+	<dependencies>
+		<!-- Jackson Databind -->
 		<dependency>
 			<groupId>tools.jackson.core</groupId>
 			<artifactId>jackson-databind</artifactId>
@@ -17,14 +20,14 @@
 			<scope>compile</scope>
 		</dependency>
 
-		<!-- Source:
-		https://mvnrepository.com/artifact/io.rest-assured/rest-assured -->
+		<!-- Rest Assured -->
 		<dependency>
 			<groupId>io.rest-assured</groupId>
 			<artifactId>rest-assured</artifactId>
 			<version>6.0.0</version>
 			<scope>test</scope>
 		</dependency>
+
 		<!-- Selenium Java -->
 		<dependency>
 			<groupId>org.seleniumhq.selenium</groupId>
@@ -41,17 +44,44 @@
 			<scope>test</scope>
 		</dependency>
 
+		<!-- Allure TestNG -->
+		<dependency>
+			<groupId>io.qameta.allure</groupId>
+			<artifactId>allure-testng</artifactId>
+			<version>${allure.version}</version>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- Allure Rest Assured -->
+		<dependency>
+			<groupId>io.qameta.allure</groupId>
+			<artifactId>allure-rest-assured</artifactId>
+			<version>${allure.version}</version>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- AspectJ Weaver -->
+		<dependency>
+			<groupId>org.aspectj</groupId>
+			<artifactId>aspectjweaver</artifactId>
+			<version>${aspectj.version}</version>
+		</dependency>
+
+		<!-- Extent Reports -->
+		<dependency>
+			<groupId>com.aventstack</groupId>
+			<artifactId>extentreports</artifactId>
+			<version>5.1.1</version>
+		</dependency>
 	</dependencies>
-	
+
 	<build>
 		<plugins>
-
 			<!-- Compiler Plugin -->
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
 				<version>3.11.0</version>
-
 				<configuration>
 					<source>1.8</source>
 					<target>1.8</target>
@@ -63,34 +93,30 @@
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-surefire-plugin</artifactId>
 				<version>3.2.5</version>
-
 				<configuration>
-
 					<suiteXmlFiles>
 						<suiteXmlFile>testng.xml</suiteXmlFile>
 					</suiteXmlFiles>
-
 					<argLine>
-						-javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/1.9.25.1/aspectjweaver-1.9.25.1.jar"
+						-javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"
 					</argLine>
-
 					<systemPropertyVariables>
-
 						<allure.results.directory>
 							${project.build.directory}/allure-results
 						</allure.results.directory>
-
 						<log4j.configurationFile>
 							src/test/resources/log4j2.properties
 						</log4j.configurationFile>
-
 					</systemPropertyVariables>
-
 				</configuration>
+				<dependencies>
+					<dependency>
+						<groupId>org.aspectj</groupId>
+						<artifactId>aspectjweaver</artifactId>
+						<version>${aspectj.version}</version>
+					</dependency>
+				</dependencies>
 			</plugin>
-
 		</plugins>
 	</build>
-
-
 </project>
