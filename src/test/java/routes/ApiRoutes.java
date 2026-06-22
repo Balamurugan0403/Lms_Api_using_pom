@@ -1,0 +1,29 @@
+package routes;
+
+public class ApiRoutes {
+
+    public static final String BASE_URL = "https://lms-server-3-wedg.onrender.com";
+
+    public static final String LOGIN = BASE_URL + "/user/login";
+
+    public static final String USERS = BASE_URL + "/user";
+    
+    public static final String INSTITUTION = BASE_URL + "/getAll/institution";
+    
+    public static final String TOKEN ="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5YzM4NGE2NmFiZjZjNTUwZmU0NWY3NSIsImlhdCI6MTc4MjE0MTY3NiwiZXhwIjoxNzgyNDAwODc2fQ.lYT2qzhWGjQxVtpi7xC3g8j5HJqbEoCb7OpwyYIKnZA";
+    public static final String ROLES = BASE_URL + "/roles/getAll";
+    
+    public static final String COURSE_STRUCTURE = BASE_URL + "/courses-structure/getAll";
+    
+    public static final String NOTES = BASE_URL + "/create/notes";
+    
+    public static final String GETALL_NOTES = BASE_URL + "/getAll/notes";
+    
+    public static final String GET_ID = BASE_URL + "/getById/notes/";
+    
+    public static final String GET_ID_PATH_PARAM = BASE_URL + "/getById/notes/{id}";
+    
+    
+    
+    
+}
